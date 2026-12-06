@@ -1,0 +1,66 @@
+/* VOICE everyday, energetic but tidy
+   IDEA a tear-off checklist pad clipped to a bright tomato board
+   PICTURE the list itself on a white pad, with a big live progress dial in the board
+   COLOUR tomato #ff4f2e board, white pad, ink #17120f, lime #c8ff3c accent for done
+   TYPE Unbounded 800 + Manrope
+   LAYOUT board band with title + dial across the top, pad overlapping below; phone stacks */
+:root{color-scheme:light dark;--board:light-dark(#ff4f2e,#2a0f09);--bg:light-dark(#fff3ee,#120b09);--pad:light-dark(#ffffff,#1d1512);--ink:light-dark(#17120f,#fbefe9);--mute:light-dark(#7a6a63,#b29f97);--line:light-dark(#f0e2dc,#33251f);--acc:#ff4f2e;--lime:#c8ff3c;--onb:light-dark(#ffffff,#ffd9cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.board{background:var(--board);color:var(--onb);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(90px,12vw,130px);position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgb(255 255 255/.18),transparent 45%),repeating-linear-gradient(-45deg,rgb(0 0 0/.05) 0 2px,transparent 2px 14px);pointer-events:none}
+.top{max-width:760px;margin:0 auto;display:flex;gap:24px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.date{margin:10px 0 0;font-weight:600;opacity:.9}
+.dial{flex:none;width:clamp(110px,18vw,150px);aspect-ratio:1;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:12}
+.dial .tr{stroke:rgb(255 255 255/.25)}
+.dial .ar{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.dial b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 clamp(24px,4vw,34px)/1 Unbounded,sans-serif}
+.dial b small{display:block;font:600 13px/1.3 Manrope,sans-serif;margin-top:6px;opacity:.9}
+.pad{max-width:760px;margin:-80px auto 40px;background:var(--pad);border-radius:22px;position:relative;z-index:2;box-shadow:0 2px 0 var(--line),0 24px 50px -30px rgb(80 20 0/.45);margin-inline:max(16px,calc((100% - 760px)/2))}
+.pad::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;margin-left:-60px;border-radius:10px;background:linear-gradient(#5b5f66,#2b2e33);box-shadow:inset 0 2px 0 rgb(255 255 255/.25)}
+.add{display:flex;gap:10px;padding:30px 22px 18px;border-bottom:2px dashed var(--line)}
+.add input{flex:1;height:52px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s}
+.add input:focus{border-color:var(--acc)}
+.btn{height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--ink);color:var(--pad);font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.chip:focus-visible,.ck:focus-visible,.x:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 22px}
+.chip{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar .sp{flex:1}
+.link{background:none;border:0;color:var(--mute);font-weight:600;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--acc)}
+ul{list-style:none;margin:0;padding:0 10px 14px}
+li{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;animation:pop .35s cubic-bezier(.2,.9,.3,1.3) both}
+li+li{border-top:1px solid var(--line)}
+li:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.ck{flex:none;width:30px;height:30px;border-radius:10px;border:2.5px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s}
+.ck svg{width:18px;height:18px;stroke:#17120f;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .05s}
+li.done .ck{background:var(--lime);border-color:var(--lime)}
+li.done .ck svg{stroke-dashoffset:0}
+.tx{flex:1;font-size:17px;font-weight:600;position:relative;overflow-wrap:anywhere;cursor:text;padding:4px 0}
+.tx::after{content:"";position:absolute;left:0;top:52%;height:2.5px;width:0;background:var(--acc);transition:width .35s}
+li.done .tx{color:var(--mute)}
+li.done .tx::after{width:100%}
+.tx input{width:100%;font-size:17px;font-weight:600;border:0;border-bottom:2px solid var(--acc);background:none;outline:none;padding:0}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:none;color:var(--mute);cursor:pointer;opacity:.5;transition:opacity .2s,background .2s,color .2s;display:grid;place-items:center}
+li:hover .x,.x:focus-visible{opacity:1}
+.x:hover{background:var(--acc);color:#fff}
+.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.empty{text-align:center;padding:40px 20px 50px;color:var(--mute)}
+.empty b{display:block;font:800 22px/1.2 Unbounded,sans-serif;color:var(--ink);margin-bottom:6px}
+.foot{padding:0 22px 22px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.add{flex-direction:column;padding:30px 16px 16px}.add input{flex:none}.btn{width:100%}.bar{padding:12px 16px}.bar .sp{display:none}ul{padding:0 4px 10px}li{padding:10px 8px;gap:10px}.x{opacity:1}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--pad);border-radius:14px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px;font-weight:600;transition:transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:9;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast:not(.on){visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.toast button{height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--lime);color:#17120f;font-weight:700;cursor:pointer}

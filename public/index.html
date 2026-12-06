@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мій список справ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ads.css">
+</head>
+<body>
+<div class="strip" aria-label="Реклама">
+  <span class="tag">Реклама</span>
+  <p class="msg" id="stripMsg" aria-live="off" style="margin:0"></p>
+</div>
+<header class="board">
+  <div class="top">
+    <div>
+      <h1>Мої справи</h1>
+      <p class="date" id="date"></p>
+    </div>
+    <div class="dial" aria-live="polite">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50"/><circle class="ar" id="arc" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+      <b><span id="pct">0%</span><small id="cnt">0 з 0</small></b>
+    </div>
+  </div>
+</header>
+
+<main class="pad">
+  <form class="add" id="form" autocomplete="off">
+    <label for="new" style="position:absolute;left:-9999px">Нова справа</label>
+    <input id="new" maxlength="140" placeholder="Що треба зробити?">
+    <button class="btn" type="submit">Додати</button>
+  </form>
+  <div class="bar" role="group" aria-label="Фільтр">
+    <button class="chip" data-f="all" aria-pressed="true">Усі</button>
+    <button class="chip" data-f="act" aria-pressed="false">Активні</button>
+    <button class="chip" data-f="done" aria-pressed="false">Виконані</button>
+    <span class="sp"></span>
+    <button class="link" id="clear">Прибрати виконані</button>
+  </div>
+
+  <ul id="list"></ul>
+  <p class="foot">Подвійний клік по справі — редагувати. <span id="mode"></span></p>
+</main>
+
+<section class="ads" id="ads" aria-label="Реклама" tabindex="-1">
+  <div class="ads-head"><span>Реклама</span><button class="ads-x" id="adsHide" type="button">Сховати</button></div>
+  <div class="ads-view" id="adsView">
+    <div class="ads-track" id="adsTrack"></div>
+    <button class="ads-nav ads-prev" id="adsPrev" type="button" aria-label="Попередній банер"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ads-nav ads-next" id="adsNext" type="button" aria-label="Наступний банер"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="ads-bar" id="adsBar"></div>
+  </div>
+  <div class="ads-dots" id="adsDots"></div>
+</section>
+
+<div class="toast" id="toast" role="status"><span id="tmsg">Справу видалено</span><button id="undo">Повернути</button></div>
+
+<script src="ads.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
