@@ -1,0 +1,45 @@
+/* ---------- Рекламна смужка вгорі ---------- */
+.strip{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px max(5vw,16px);background:var(--ink);color:var(--pad);font-size:14px;font-weight:600;overflow:hidden}
+.strip .tag{flex:none;font-size:12px;padding:2px 8px;border-radius:6px;background:rgb(255 255 255/.14);color:inherit}
+.strip .msg{flex:1;display:flex;align-items:center;gap:10px;transition:opacity .35s,transform .35s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .msg.out{opacity:0;transform:translateY(-8px)}
+.strip .msg b{color:var(--lime);font-weight:800}
+.strip .msg span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.strip a{flex:none;color:var(--lime);font-weight:700;text-underline-offset:3px}
+
+/* ---------- Карусель банерів ---------- */
+.ads{max-width:760px;margin:0 max(16px,calc((100% - 760px)/2)) 48px;position:relative}
+.ads-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px;color:var(--mute);font-size:13px;font-weight:600}
+.ads-view{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 24px 50px -30px rgb(80 20 0/.45)}
+.ads-track{display:flex;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.ad{flex:0 0 100%;min-height:220px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:16px;padding:28px 32px;background:var(--abg);color:var(--afg);position:relative;overflow:hidden}
+.ad::before{content:"";position:absolute;width:340px;height:340px;right:-80px;top:-90px;border-radius:50%;background:var(--aacc);opacity:.35}
+.ad::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgb(255 255 255/.06) 0 2px,transparent 2px 16px);pointer-events:none}
+.ad>*{position:relative;z-index:1}
+.ad small{display:block;font-weight:700;font-size:13px;opacity:.85;margin-bottom:6px}
+.ad h3{margin:0 0 8px;font:800 clamp(22px,3.6vw,32px)/1.08 Unbounded,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.ad p{margin:0 0 16px;font-size:15px;opacity:.92;max-width:34ch}
+.ad .cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--aacc);color:var(--acta);font-weight:800;cursor:pointer;transition:transform .15s}
+.ad .cta:hover{transform:translateY(-2px) rotate(-1deg)}
+.ad .art{justify-self:center;width:100%;max-width:200px;aspect-ratio:1}
+.ad .art svg{width:100%;height:100%;overflow:visible}
+.ad .art svg *{animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-6px)}}
+.ad.on .badge{animation:wobble .8s .3s both}
+@keyframes wobble{0%{transform:scale(.4) rotate(-20deg);opacity:0}70%{transform:scale(1.1) rotate(6deg)}100%{transform:none;opacity:1}}
+.badge{position:absolute;top:16px;right:18px;z-index:2;width:74px;height:74px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--afg);color:var(--abg);font:800 18px/1 Unbounded,sans-serif;transform-origin:center}
+.badge i{display:block;font:700 11px/1.2 Manrope,sans-serif;font-style:normal}
+.ads-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#17120f;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.ads-view:hover .ads-nav,.ads-nav:focus-visible{opacity:1}
+.ads-nav svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ads-prev{left:10px}.ads-next{right:10px}
+.ads-dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.ads-dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.ads-dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+.ads-dots button[aria-current=true]::before{width:24px;background:var(--acc)}
+.ads-bar{position:absolute;left:0;bottom:0;height:4px;background:rgb(255 255 255/.7);z-index:3;width:0}
+.ads-bar.run{animation:fill var(--dur) linear forwards}
+.ads-view:hover .ads-bar.run{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.ads-x{background:none;border:0;color:var(--mute);font-weight:600;cursor:pointer;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.ad{grid-template-columns:minmax(0,1fr);padding:24px 20px 26px;min-height:0}.ad .art{display:none}.badge{width:62px;height:62px;font-size:15px}.ad h3{padding-right:64px}.ads-nav{opacity:1;top:auto;bottom:12px;transform:none;width:40px;height:40px}.ads-prev{left:auto;right:58px}}
